@@ -60,10 +60,7 @@ export default function SymbolPanel({ card, confidence, onAnswer, onBack, onRest
           <Badge tone={card.isExtra ? 'coral' : 'volt'}>
             {card.isExtra ? SYMBOL_COPY.EXTRA_EYEBROW : SYMBOL_COPY.eyebrow(card.round)}
           </Badge>
-          <h2
-            aria-live="polite"
-            className="font-display text-xl leading-tight font-extrabold text-balance text-field md:text-3xl"
-          >
+          <h2 className="font-display text-xl leading-tight font-extrabold text-balance text-field md:text-3xl">
             {card.isExtra ? SYMBOL_COPY.EXTRA_QUESTION : SYMBOL_COPY.QUESTION}
           </h2>
         </div>
