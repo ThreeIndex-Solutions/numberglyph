@@ -123,7 +123,7 @@ export default function GameWindow() {
   return (
     <section
       aria-label={`${BRAND.PREFIX}${BRAND.ACCENT}`}
-      className="relative isolate flex h-dvh min-h-[30rem] flex-col overflow-hidden"
+      className="relative isolate flex min-h-[max(30rem,100dvh)] flex-col overflow-hidden"
     >
       <Backdrop />
       {/* Lives at stage level: the panel wrapper's slide transform would otherwise clip it. */}
