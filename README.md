@@ -120,7 +120,7 @@ Opens `http://localhost:5173/`.
 
 ## Under the hood
 
-React 19 · Vite 6 · Tailwind CSS v4 (utility classes only; design tokens in `src/styles/theme.css`) · vite-plugin-pwa · Vitest · ESLint 9 · Prettier.
+React 19 · Vite 7 · Tailwind CSS v4 (utility classes only; design tokens in `src/styles/theme.css`) · vite-plugin-pwa · Vitest · ESLint 9 · Prettier.
 
 ```
 src/
