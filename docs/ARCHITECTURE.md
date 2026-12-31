@@ -20,20 +20,21 @@ lib/        seeded RNG, shuffle, class names
 Everything is a pure function of `(seed, answers)`, where `answers` holds the symbol
 (0–4) tapped in each glance.
 
-1. **Trios.** All triples `(a, b, c)` of symbols 0–4 with `(a + b + c) % 5 !== 0`: exactly
-   100 of the 125. Fixing any one position leaves 20 triples for each symbol, so every
-   glance shows each symbol on exactly 20 numbers.
-2. **Per game.** The seed shuffles the triples onto the numbers 1–100, and each glance
-   relabels the five symbols with its own derived seed. Relabelling keeps the balance
-   and the 25 unused triples, so the guarantees hold in every game.
-3. **Decoding.** After three taps, the numbers whose trio is closest to the taps are the
-   candidates. Honest taps match exactly one trio.
-4. **Sensed slips.** One wrong tap lands on an unused trio in one case out of four (for
-   any glance, exactly one of the four wrong symbols completes a multiple of five). Then
-   all twelve trios one tap away are candidates. Extra glances light only those numbers,
-   handing out the five symbols in turn (12 → at most 3 → 1, so two looks at most); only
-   symbols in use can be tapped. Any other mis-tap lands on a real trio and gives a
-   wrong number; the sorted grid keeps those rare.
+1. **Codes.** Select the 100 triples `(a, b, c)` of symbols 0–4 where
+   `(a + b + c) % 5 !== 0`, then append `d = (a + 2b + 3c) % 5` to each.
+   The resulting four-symbol codes place each symbol on exactly 20 numbers per glance.
+2. **Per game.** The seed shuffles the codes onto the numbers 1–100, and each glance
+   relabels the five symbols with its own derived seed. Relabelling preserves balance,
+   distinct codes, and the number of differing positions between codes.
+3. **Decoding.** After four taps, the numbers whose codes differ from the answers in the
+   fewest positions are candidates. Honest taps match exactly one code.
+4. **Sensed slips.** Two valid codes cannot differ in only one position: changing one
+   of the first three symbols also changes the check symbol, while changing only the
+   check symbol invalidates it. Therefore any single wrong main-round tap gives an
+   unused code. The intended number is among at most four codes one position away.
+   If more than one candidate remains, an extra glance assigns them different symbols
+   and a correct answer identifies the number. Multiple mistakes or a wrong extra answer
+   are not guaranteed to be detected or corrected.
 5. **Confidence** for the orb is how far the numbers consistent with the taps so far
    have shrunk, on a log scale.
 
@@ -46,7 +47,9 @@ resumes the exact same grid.
 
 `gameReducer` stores only `phase` (INTRO, PLAYING), `seed`, `answers` and the slide
 `direction`, in sessionStorage via `usePersistedReducer`. Answers must be symbol indexes;
-restored state is validated and replaced by a new game if malformed.
+their seed and round must match the current card, and the symbol must be available.
+Restored state is validated and replaced by a new game if malformed. The versioned storage
+key prevents games saved under the old three-round rules from being resumed as four-round games.
 
 ## UI
 
@@ -67,9 +70,9 @@ the non-candidates are dimmed and unused symbols are disabled.
 ## Testing
 
 - `tests/deck.test.js`:
-  - every number gets a distinct trio, and each symbol appears exactly 20 times per glance;
-  - for 40 seeds, every number is read honestly in exactly three taps;
-  - for 10 seeds, every number and every possible single mis-tap, a sensed slip still
-    ends on the right number within two extra looks;
-  - grids reshuffle per seed, results are deterministic, and any taps end in range.
-- `tests/gameReducer.test.js`: the state machine.
+  - every number gets a distinct code, and each symbol appears exactly 20 times per glance;
+  - for 40 seeds, every number is read honestly in exactly four taps;
+  - for three seeds, every number and every possible single main-round mis-tap is
+    recovered in at most one extra look, answered correctly;
+  - grids reshuffle per seed, results are deterministic, and the tested tap patterns end in range.
+- `tests/gameReducer.test.js`: the state machine, including stale and invalid answers and undo.
