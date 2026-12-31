@@ -84,7 +84,7 @@ export default function GameWindow() {
       onPick: (index) => index < SYMBOL_COUNT && actions.answer(index),
       onBack: actions.back,
     },
-    [STEP.REVEAL]: isRevealed ? { onNext: actions.playAgain, onBack: actions.back } : {},
+    [STEP.REVEAL]: { onNext: isRevealed ? actions.playAgain : undefined, onBack: actions.back },
   }
   useStepKeyboard({ isEnabled: true, ...keyboardByPanel[panel] })
 
@@ -111,6 +111,7 @@ export default function GameWindow() {
           <RevealPanel
             number={step.number}
             sensedSlip={step.sensedSlip}
+            onBack={actions.back}
             onPlayAgain={actions.playAgain}
             onRevealChange={setIsRevealed}
           />
