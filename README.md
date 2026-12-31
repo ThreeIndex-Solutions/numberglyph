@@ -57,7 +57,7 @@ The numbers 1 to 100 sit in a tidy grid, each wearing a coloured symbol. You fin
 
 **The orb** gets warmer with every glance, so you can feel it closing in.
 
-**The reveal** pauses to focus, then names your number. One wrong tap in the four main glances is detected; the game may ask for one more look before it answers.
+**The reveal** pauses to focus, then names your number. Undo remains available during and after the reveal. One wrong tap in the four main glances is detected; the game may ask for one more look before it answers.
 
 <div align="center">
 <img src="docs/images/reveal.png" alt="Reveal: You are thinking of 37, in large glowing letters" width="920" />

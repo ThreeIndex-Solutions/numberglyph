@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DIRECTION, PHASE, ROUNDS, SYMBOL_COUNT } from '@/constants/game.js'
+import { DIRECTION, PHASE, ROUNDS, STEP, SYMBOL_COUNT } from '@/constants/game.js'
 import { codesFor, nextStep } from '@/engine/deck.js'
 import { ACTION, createInitialState, gameReducer, isGameState } from '@/hooks/gameReducer.js'
 
@@ -71,6 +71,28 @@ describe('gameReducer', () => {
     expect(undone.answers).toEqual([])
     expect(undone.direction).toBe(DIRECTION.BACKWARD)
     expect(nextStep(undone.seed, undone.answers)).toEqual(firstRound)
+  })
+
+  it.each([false, true])('restores the last card from a reveal (extra: %s)', (mistap) => {
+    const answers = [...codesFor(42).get(1)]
+    if (mistap) answers[0] = (answers[0] + 1) % SYMBOL_COUNT
+    let state = playing()
+    for (const [round, symbol] of answers.entries()) {
+      state = gameReducer(state, answer(symbol, round))
+    }
+
+    if (mistap) {
+      const step = nextStep(state.seed, state.answers)
+      expect(step.type).toBe(STEP.CARD)
+      answers.push(step.card.symbolOf.get(1))
+      state = gameReducer(state, answer(answers.at(-1), state.answers.length))
+    }
+
+    expect(nextStep(state.seed, state.answers).type).toBe(STEP.REVEAL)
+    const previousAnswers = answers.slice(0, -1)
+    const undone = gameReducer(state, { type: ACTION.BACK })
+    expect(undone.answers).toEqual(previousAnswers)
+    expect(nextStep(undone.seed, undone.answers)).toEqual(nextStep(42, previousAnswers))
   })
 
   it('resets to a fresh game with a new seed', () => {

@@ -4,7 +4,7 @@
  * Layer: features/game.
  */
 import { useEffect, useState } from 'react'
-import { REVEAL_COPY } from '@/constants/copy.js'
+import { REVEAL_COPY, SYMBOL_COPY } from '@/constants/copy.js'
 import { TIMING_MS } from '@/constants/game.js'
 import { Badge, Button } from '@/components/ui/index.js'
 import { useReducedMotion } from '@/hooks/index.js'
@@ -14,10 +14,11 @@ import MindOrb from './MindOrb.jsx'
  * @param {Object} props
  * @param {number} props.number
  * @param {boolean} props.sensedSlip
+ * @param {() => void} props.onBack
  * @param {() => void} props.onPlayAgain
  * @param {(isRevealed: boolean) => void} props.onRevealChange Lets the stage start confetti.
  */
-export default function RevealPanel({ number, sensedSlip, onPlayAgain, onRevealChange }) {
+export default function RevealPanel({ number, sensedSlip, onBack, onPlayAgain, onRevealChange }) {
   const prefersReducedMotion = useReducedMotion()
   const [isRevealed, setIsRevealed] = useState(prefersReducedMotion)
 
@@ -38,6 +39,9 @@ export default function RevealPanel({ number, sensedSlip, onPlayAgain, onRevealC
         <Badge tone="volt" as="p">
           {REVEAL_COPY.FOCUSING}
         </Badge>
+        <Button variant="quiet" size="sm" onClick={onBack}>
+          ← {SYMBOL_COPY.UNDO}
+        </Button>
       </div>
     )
   }
@@ -59,6 +63,9 @@ export default function RevealPanel({ number, sensedSlip, onPlayAgain, onRevealC
       <div className="flex flex-col items-center gap-2">
         <Button size="lg" onClick={onPlayAgain}>
           {REVEAL_COPY.PLAY_AGAIN}
+        </Button>
+        <Button variant="quiet" size="sm" onClick={onBack}>
+          ← {SYMBOL_COPY.UNDO}
         </Button>
         <Badge className="hidden md:inline-flex">{REVEAL_COPY.KEYBOARD_HINT}</Badge>
       </div>
