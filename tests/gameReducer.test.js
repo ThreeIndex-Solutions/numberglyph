@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { DIRECTION, PHASE } from '@/constants/game.js'
+import { nextStep } from '@/engine/index.js'
 import { ACTION, createInitialState, gameReducer, isGameState } from '@/hooks/gameReducer.js'
 
 const playing = () => gameReducer(createInitialState(42), { type: ACTION.START })
