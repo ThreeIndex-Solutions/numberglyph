@@ -2,7 +2,7 @@
 
 # Numberglyph
 
-### three glances · no maths · nothing leaves your browser
+### three glances · no maths · nothing leaves your browser unless you report a miss
 
 <img src="docs/images/intro.png" alt="Numberglyph intro: Think of a number. I’ll see it. A glowing orb beside the I have my number button" width="920" />
 
@@ -37,12 +37,12 @@ Mind-reading tricks usually make you add, double, or subtract seven. Not this on
 
 The numbers 1 to 100 sit in a tidy grid, each wearing a coloured symbol. You find yours, tap what it’s wearing, and do that three times. The orb focuses, then says your number out loud.
 
-|              |                                                           |
-| ------------ | --------------------------------------------------------- |
-| **Range**    | Any whole number from 1 to 100                            |
-| **Taps**     | Exactly three for an honest player, every time            |
-| **Privacy**  | No account, no server, no AI. It all runs in your browser |
-| **The rule** | It feels like magic, but it is a code you can read        |
+|              |                                                                                                                      |
+| ------------ | -------------------------------------------------------------------------------------------------------------------- |
+| **Range**    | Any whole number from 1 to 100                                                                                       |
+| **Taps**     | Exactly three for an honest player, every time                                                                       |
+| **Privacy**  | No account, no server, no AI. It all runs in your browser. A wrong-guess report reaches GitHub only if you submit it |
+| **The rule** | It feels like magic, but it is a code you can read                                                                   |
 
 > [!TIP]
 > New here? [Spin it up](#spin-it-up) and play a round before reading [the maths](#the-maths). The trick is better the first time.
@@ -147,7 +147,7 @@ No. It reads your three taps. The trick is that three taps are enough.
 No. No model, no download, no server. One small file of plain maths.
 
 **Does my number go anywhere?**  
-Nowhere. You never type it, and the game only remembers your taps in this browser tab.
+Nowhere. You never type it, and the game only remembers your taps in this browser tab. The one exception is your choice: **Did I miss?** opens a GitHub issue filled in with your taps and the game's seed, so the game can be replayed. It never fills in your number, and nothing is sent until you press Submit on GitHub.
 
 **What if I tap the wrong symbol?**  
 Undo it with the button or the ← key, even after the reveal. If you don’t notice, there is about a one in four chance Numberglyph catches it and asks for another look. Otherwise it will guess wrong: tap **Did I miss?** to report it in one click.

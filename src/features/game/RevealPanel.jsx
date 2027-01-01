@@ -3,7 +3,7 @@
  * once, Numberglyph says it saw through it.
  * Layer: features/game.
  */
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { REPORT_COPY, REVEAL_COPY, SYMBOL_COPY } from '@/constants/copy.js'
 import { TIMING_MS } from '@/constants/game.js'
 import { Badge, Button } from '@/components/ui/index.js'
@@ -29,6 +29,7 @@ export default function RevealPanel({
 }) {
   const prefersReducedMotion = useReducedMotion()
   const [isRevealed, setIsRevealed] = useState(prefersReducedMotion)
+  const reportNoteId = useId()
 
   useEffect(() => {
     if (isRevealed) return undefined
@@ -74,9 +75,19 @@ export default function RevealPanel({
           ← {SYMBOL_COPY.UNDO}
         </Button>
         <Badge className="hidden md:inline-flex">{REVEAL_COPY.KEYBOARD_HINT}</Badge>
-        <Button variant="quiet" size="sm" href={reportUrl} target="_blank" rel="noreferrer">
+        <Button
+          variant="quiet"
+          size="sm"
+          href={reportUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-describedby={reportNoteId}
+        >
           {REPORT_COPY.LINK} <span aria-hidden="true">↗</span>
         </Button>
+        <p id={reportNoteId} className="max-w-xs text-xs text-pretty text-muted">
+          {REPORT_COPY.NOTE}
+        </p>
       </div>
     </div>
   )

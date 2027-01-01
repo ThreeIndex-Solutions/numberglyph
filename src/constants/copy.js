@@ -66,6 +66,8 @@ export const REVEAL_COPY = Object.freeze({
 /** The "Did I miss?" report. The link stays in character; the issue itself is plain. */
 export const REPORT_COPY = Object.freeze({
   LINK: 'Did I miss? Report this reading',
+  /** Shown under the link, so players know what it shares before they click. */
+  NOTE: 'Opens GitHub with your taps and this game’s seed. Nothing is sent until you submit.',
   title: (number) => `Wrong guess: Numberglyph said ${number}`,
   said: (number) => `Numberglyph said **${number}**, but that was not my number.`,
   NUMBER_PROMPT: '<!-- Type the number you had in mind -->',
@@ -118,5 +120,5 @@ export const INFO_COPY = Object.freeze({
 
 export const FOOTER_COPY = Object.freeze({
   LEFT: 'Made of stars and symbols',
-  RIGHT: 'No account · Nothing leaves your browser',
+  RIGHT: 'No account · Nothing leaves your browser unless you report a miss',
 })

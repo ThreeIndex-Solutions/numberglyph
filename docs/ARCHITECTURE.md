@@ -76,7 +76,8 @@ the non-candidates are dimmed and unused symbols are disabled.
   the choice is kept in localStorage. Every cue is best effort and silent when blocked.
 - `wrongGuessReport.js` builds the "Did I miss?" link: a GitHub new-issue URL filled in
   with the seed and taps, mirroring the bug report template. Nothing is sent until the
-  player submits on GitHub.
+  player submits on GitHub. A note under the link says so, and the README and footer
+  make the same exception explicit.
 - Every animation is `motion-safe`; with reduced motion the reveal suspense is skipped
   and confetti is hidden.
 
