@@ -16,7 +16,7 @@ function NumberGrid({ symbolOf, isExtra }) {
   return (
     <ol
       aria-label={SYMBOL_COPY.GRID_LABEL}
-      className="grid gap-[clamp(0.15rem,0.6dvh,0.375rem)] max-[360px]:gap-0"
+      className="grid gap-[clamp(0.15rem,0.6dvh,0.375rem)] max-md:portrait:[@media(max-height:640px)]:gap-0"
       style={{ gridTemplateColumns: `repeat(${GRID_COLUMNS}, minmax(0, 1fr))` }}
     >
       {NUMBERS.map((number) => {
