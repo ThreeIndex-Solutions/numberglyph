@@ -16,7 +16,7 @@ function NumberGrid({ symbolOf, isExtra }) {
   return (
     <ol
       aria-label={SYMBOL_COPY.GRID_LABEL}
-      className="grid gap-[clamp(0.15rem,0.6dvh,0.375rem)]"
+      className="grid gap-[clamp(0.15rem,0.6dvh,0.375rem)] max-[360px]:gap-0"
       style={{ gridTemplateColumns: `repeat(${GRID_COLUMNS}, minmax(0, 1fr))` }}
     >
       {NUMBERS.map((number) => {
@@ -27,7 +27,9 @@ function NumberGrid({ symbolOf, isExtra }) {
             key={number}
             aria-label={color ? SYMBOL_COPY.cellLabel(number, color) : String(number)}
             className={cn(
-              'flex h-[clamp(1.5rem,4.2dvh,2.5rem)] items-center justify-center gap-1 rounded-md border text-xs font-bold tabular-nums md:rounded-lg md:text-sm',
+              'flex items-center justify-center rounded-md border text-xs font-bold tabular-nums md:rounded-lg md:text-sm',
+              'h-[clamp(1.5rem,4.2dvh,2.5rem)] gap-1',
+              'max-md:portrait:h-[clamp(1.75rem,4.2dvh,2.5rem)] max-md:portrait:flex-col max-md:portrait:gap-0 max-md:portrait:leading-none',
               color
                 ? cn('border-field/10 bg-ink-soft/70', color.textClass)
                 : 'border-transparent text-muted/40',
@@ -35,7 +37,7 @@ function NumberGrid({ symbolOf, isExtra }) {
             )}
           >
             {number}
-            {color && <ShapeMark shape={color.shape} className="size-2 md:size-2.5" />}
+            {color && <ShapeMark shape={color.shape} className="size-3 md:size-2.5" />}
           </li>
         )
       })}
@@ -54,8 +56,8 @@ function NumberGrid({ symbolOf, isExtra }) {
  */
 export default function SymbolPanel({ card, confidence, onAnswer, onBack, onRestart, canUndo }) {
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-3 md:flex-row md:items-center md:gap-10">
-      <div className="flex w-full flex-1 flex-col gap-3">
+    <div className="mx-auto flex max-w-5xl flex-col gap-2 md:flex-row md:items-center md:gap-10">
+      <div className="flex w-full flex-1 flex-col gap-2 md:gap-3">
         <div className="flex flex-col gap-1">
           <Badge tone={card.isExtra ? 'coral' : 'volt'}>
             {card.isExtra ? SYMBOL_COPY.EXTRA_EYEBROW : SYMBOL_COPY.eyebrow(card.round)}
@@ -70,7 +72,7 @@ export default function SymbolPanel({ card, confidence, onAnswer, onBack, onRest
         <NumberGrid symbolOf={card.symbolOf} isExtra={card.isExtra} />
       </div>
 
-      <div className="flex flex-col items-center gap-3 md:w-60 md:gap-4">
+      <div className="flex flex-col items-center gap-2 md:w-60 md:gap-4">
         <MindOrb confidence={confidence} className="hidden md:flex" />
         <div
           role="group"
@@ -88,10 +90,14 @@ export default function SymbolPanel({ card, confidence, onAnswer, onBack, onRest
                 aria-keyshortcuts={String(symbol + 1)}
                 aria-label={SYMBOL_COPY.symbolName(color)}
                 className={cn(
-                  'flex min-h-12 cursor-pointer items-center justify-center gap-3 rounded-2xl border border-field/20 px-3 py-2 font-semibold text-field transition select-none hover:border-field hover:bg-field/10 focus-visible:ring-2 focus-visible:ring-volt focus-visible:outline-none active:scale-95 disabled:cursor-not-allowed disabled:opacity-25 md:justify-start',
+                  'flex min-h-12 cursor-pointer items-center justify-center rounded-2xl border border-field/20 font-semibold text-field transition select-none hover:border-field hover:bg-field/10 focus-visible:ring-2 focus-visible:ring-volt focus-visible:outline-none active:scale-95 disabled:cursor-not-allowed disabled:opacity-25',
+                  'max-md:flex-col max-md:gap-0.5 max-md:px-1 max-md:py-1 md:justify-start md:gap-3 md:px-3 md:py-2',
                 )}
               >
                 <ShapeMark shape={color.shape} className={cn('size-6', color.textClass)} />
+                <span className="text-[10px] leading-none font-semibold md:hidden">
+                  {color.label}
+                </span>
                 <span className="hidden md:inline">{SYMBOL_COPY.symbolName(color)}</span>
                 <span className="ml-auto hidden text-[10px] font-normal opacity-60 md:inline">
                   {symbol + 1}
